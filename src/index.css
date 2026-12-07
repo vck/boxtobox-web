@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bx-base: #121212;
+  --bx-surface: #181818;
+  --bx-raised: #1f1f1f;
+  --bx-card: #252525;
+  --bx-content: #ffffff;
+  --bx-muted: #b3b3b3;
+  --bx-near: #cbcbcb;
+  --bx-accent: #1ed760;
+  --bx-negative: #f3727f;
+  --bx-line: #4d4d4d;
+  --bx-line-light: #7c7c7c;
+  --bx-inset-shadow: rgb(18, 18, 18) 0px 1px 0px,
+    rgb(124, 124, 124) 0px 0px 0px 1px inset;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bx-base);
+    color: var(--bx-content);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-family: 'Helvetica Neue', helvetica, arial, 'Hiragino Sans',
+      'Hiragino Kaku Gothic ProN', meiryo, 'MS Gothic', sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--bx-accent);
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bx-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .pill {
+    border-radius: 9999px;
+  }
+
+  .pill-sm {
+    border-radius: 500px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-inset-border {
+    box-shadow: var(--bx-inset-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
