@@ -9,16 +9,15 @@ const columns = [
       { label: 'Cara kerja', to: '/#cara-kerja' },
       { label: 'Booth', to: '/#booth' },
       { label: 'Acara', to: '/#acara' },
-      { label: 'Investasi', to: '/#investasi' },
     ],
   },
   {
     title: 'Skema',
     links: [
       { label: 'Semua skema', to: '/skema' },
+      { label: 'Sewa booth untuk acara', to: '/skema/event' },
       { label: 'Kerja sama cafe', to: '/skema/cafe' },
-      { label: 'Mitra bawa kamera', to: '/skema/mitra-kamera' },
-      { label: 'Mitra bawa Pi dan monitor', to: '/skema/mitra-pi-monitor' },
+      { label: 'Investor', to: '/skema/investor' },
     ],
   },
   {
@@ -78,7 +77,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {meta.name}
           </p>
           <p className="font-sans text-small text-muted/70">
-            Semua angka adalah proyeksi, bukan jaminan.
+            Hitungan dibahas langsung dengan tim.
           </p>
         </div>
       </div>

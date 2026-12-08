@@ -40,16 +40,16 @@ export default function Contact() {
           <div className="grid grid-cols-1 overflow-hidden rounded-md border border-line/60 shadow-heavy lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div className="flex flex-col justify-between border-b border-line/60 bg-raised p-7 sm:p-9 lg:border-b-0 lg:border-r">
               <div>
-                <SectionLabel index="06">Kontak</SectionLabel>
+                <SectionLabel index="05">Kontak</SectionLabel>
                 <h2 className="mt-5 text-balance font-display text-h2 font-bold text-content">
                   Bawa boxtobox ke cafe atau acaramu.
                 </h2>
                 <p className="mt-5 max-w-sm font-sans text-body text-muted">
-                  Ceritakan lokasi cafe atau rencana acara. Kami bantu hitung
-                  potensi sesi, pilih skema bagi hasil, atau hitung sewa booth.
+                  Ceritakan lokasi cafe, rencana acara, atau rencana investasi.
+                  Kami bantu pilih skema dan jelaskan hitungannya.
                 </p>
                 <p className="mt-4 max-w-sm font-sans text-caption text-muted">
-                  Kalau kamu mitra modal, sebutkan barang yang ingin dibawa.
+                  Kalau kamu investor, ceritakan rencana kerja samanya.
                 </p>
               </div>
 
@@ -123,13 +123,13 @@ export default function Contact() {
                     />
                   </div>
                   <label className="sr-only" htmlFor="contact-company">
-                    Cafe atau perusahaan
+                    Cafe, acara, atau perusahaan
                   </label>
                     <input
                       id="contact-company"
                       name="company"
                       type="text"
-                      placeholder="Nama cafe atau perusahaan (opsional)"
+                      placeholder="Nama cafe, acara, atau perusahaan (opsional)"
                       autoComplete="organization"
                       className={fields}
                     />
@@ -139,7 +139,7 @@ export default function Contact() {
                   <textarea
                     id="contact-message"
                     name="message"
-                    placeholder="Lokasi, tanggal acara, perkiraan pengunjung, atau barang yang ingin dibawa."
+                    placeholder="Lokasi, tanggal acara, perkiraan pengunjung, atau rencana kerja sama."
                     rows={5}
                     required
                     className={`${fields} resize-y`}

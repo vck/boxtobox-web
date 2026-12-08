@@ -8,15 +8,15 @@ export default function Schemes() {
       <div className="mx-auto w-full max-w-shell px-6 lg:px-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="lg:max-w-2xl">
-            <SectionLabel index="05">Skema kerja sama</SectionLabel>
+            <SectionLabel index="04">Skema kerja sama</SectionLabel>
             <h2 className="mt-5 text-balance font-display text-h2 font-bold text-content">
               Pilih cara masuknya.
             </h2>
           </Reveal>
           <Reveal delay={80} className="max-w-sm">
             <p className="font-sans text-body text-muted">
-              Cafe bisa ikut tanpa modal. Mitra modal bisa membawa barang dan
-              menerima bagi hasil bulanan.
+              Sewa booth untuk acara, kerja sama cafe, atau dukungan investor.
+              Pilih sesuai kebutuhanmu.
             </p>
           </Reveal>
         </div>
@@ -34,7 +34,7 @@ export default function Schemes() {
               Bandingkan semua skema <span aria-hidden="true">→</span>
             </Link>
             <Link
-              to="/#acara"
+              to="/skema/event"
               className="inline-flex items-center gap-2 font-sans text-caption font-bold text-muted no-underline transition-colors hover:text-accent"
             >
               Sewa untuk acara <span aria-hidden="true">→</span>

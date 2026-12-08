@@ -13,7 +13,7 @@ const principles = [
   {
     index: '02',
     title: 'Semua tercatat',
-    body: 'Pembayaran non-tunai masuk otomatis ke dashboard. Pengelola dan mitra bisa melihat angka kapan saja.',
+    body: 'Pembayaran non-tunai masuk otomatis ke dashboard. Pengelola dan mitra bisa melihat data kapan saja.',
   },
   {
     index: '03',
@@ -29,7 +29,7 @@ const transparency = [
   },
   {
     title: 'Dashboard',
-    body: 'Pengelola dan mitra bisa melihat angka kapan saja.',
+    body: 'Pengelola dan mitra bisa melihat data kapan saja.',
   },
   {
     title: 'Laporan bulanan',
@@ -62,7 +62,7 @@ export default function AboutPage() {
   usePageMeta({
     title: 'Tentang · boxtobox',
     description:
-      'boxtobox adalah photobox self-service di dalam cafe. Tanpa operator, semua tercatat, dan booth bisa dipindah.',
+      'boxtobox adalah photobox self-service untuk cafe dan acara. Tanpa operator, semua tercatat, dan booth bisa dipindah.',
   })
 
   return (
@@ -148,7 +148,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="max-w-sm font-sans text-caption text-muted">
-              Semua angka keluar dari sistem yang sama, jadi tidak ada laporan
+              Semua data keluar dari sistem yang sama, jadi tidak ada laporan
               yang disusun manual.
             </p>
           </div>
@@ -206,9 +206,8 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="max-w-sm font-sans text-caption text-muted">
-              Pakai skenario pesimis saat bicara dengan calon mitra. Hitungan
-              acara dibahas terpisah dengan tim, dan semua angka di situs ini
-              adalah proyeksi.
+              Hitungan dibuat dengan asumsi konservatif. Semua perhitungan
+              volume, modal, dan bagi hasil dibahas langsung dengan tim.
             </p>
           </div>
 
@@ -291,8 +290,8 @@ export default function AboutPage() {
                     Pasang booth di cafe kamu?
                   </h2>
                   <p className="mt-3 max-w-md font-sans text-caption text-muted">
-                    Ceritakan lokasi, rencana acara, atau barang yang mau kamu
-                    bawa. Kami bantu susun skema dan angkanya.
+                    Ceritakan lokasi, rencana acara, atau rencana kerja sama.
+                    Kami bantu susun skemanya.
                   </p>
                 </div>
                 <Link

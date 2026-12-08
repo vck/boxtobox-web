@@ -2,6 +2,10 @@
 
 Panduan internal: apa yang dijual, bagaimana bisnisnya berjalan, dan bentuk kerja sama. Versi 1 · Desember 2026. Semua angka adalah proyeksi dari asumsi yang bisa diubah, bukan jaminan.
 
+> **Internal only.** Jangan menampilkan angka modal, opex, margin, proyeksi, harga sesi, atau rincian spesifikasi booth di website publik. Website hanya memakai copy kualitatif; hitungan dibahas langsung dengan tim.
+>
+> **Skema publik:** Acara, Cafe, Investor. Skema mitra bawa kamera dan mitra bawa Pi + monitor tetap internal dan tidak ditampilkan di website.
+
 ## 1. Ringkasan
 
 boxtobox adalah photobox self-service yang ditempatkan di dalam cafe atau disewakan untuk acara seperti wisuda dan konser. Tamu memilih paket di layar sentuh, bayar lewat QRIS, foto, lalu langsung mendapat cetakan dan soft file. Tidak perlu operator dan tidak ada uang tunai.

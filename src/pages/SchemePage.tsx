@@ -1,12 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import { SchemeSymbol } from '../components/SchemeSymbol'
-import { companyData, type Scheme } from '../data/company'
+import { companyData } from '../data/company'
 import { usePageMeta } from '../hooks/usePageMeta'
 import NotFound from './NotFound'
-
-function fact(scheme: Scheme, label: string) {
-  return scheme.facts.find((item) => item.label === label)?.value ?? '—'
-}
 
 export default function SchemePage() {
   const { id } = useParams<{ id: string }>()
@@ -20,6 +16,34 @@ export default function SchemePage() {
   if (!scheme) return <NotFound />
 
   const others = companyData.schemes.filter((item) => item.id !== scheme.id)
+  const terms =
+    scheme.id === 'cafe'
+      ? [
+          'Tanpa modal dari cafe.',
+          'Bagi hasil dihitung dari transaksi.',
+          'Biaya listrik dan WiFi sudah termasuk.',
+          'Perjanjian tertulis dan bermaterai.',
+        ]
+      : scheme.id === 'event'
+        ? [
+            'Hitungan sewa menyesuaikan acara.',
+            'Transportasi dan pendampingan dibahas terpisah.',
+            'Perjanjian tertulis sebelum acara.',
+            'Pembayaran mengikuti kesepakatan.',
+          ]
+        : [
+            'Nilai kerja sama disepakati dengan tim.',
+            'Bagi hasil dihitung dari laba bersih.',
+            'Porsi dan durasi ditulis di perjanjian.',
+            'Laporan keuangan dikirim tiap bulan.',
+          ]
+
+  const resultTitle =
+    scheme.id === 'event' ? 'Sewa yang jelas.' : 'Bagi hasil yang jelas.'
+  const resultCopy =
+    scheme.id === 'event'
+      ? 'Durasi, transportasi, dan pendampingan masuk dalam hitungan sewa. Detailnya ditulis di perjanjian.'
+      : 'Besaran dan waktu pembayaran ditulis di perjanjian. Laporan keuangan dikirim tiap bulan.'
 
   return (
     <>
@@ -93,18 +117,24 @@ export default function SchemePage() {
               </div>
             </div>
 
-            <dl className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-md border border-line/60 bg-line/60">
-              {scheme.facts.map((item) => (
-                <div key={item.label} className="bg-surface p-5">
-                  <dt className="font-sans text-label font-bold uppercase text-muted">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-2 font-sans text-caption font-bold tabular-nums text-content">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="self-start rounded-md border border-line/60 bg-surface p-6 lg:p-7">
+              <p className="font-sans text-label font-bold uppercase text-muted">
+                Yang disiapkan
+              </p>
+              <ul className="mt-4 border-t border-line/50">
+                {scheme.bring.map((item) => (
+                  <li
+                    key={item}
+                    className="border-b border-line/50 py-3 font-sans text-caption text-muted"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 font-sans text-small text-muted/70">
+                Hitungan dan besaran bagi hasil dibahas dengan tim.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -117,69 +147,30 @@ export default function SchemePage() {
                 Yang didapat
               </p>
               <h2 className="mt-3 max-w-md text-balance font-display text-h2 font-bold text-content">
-                Bagian per bulan.
+                {resultTitle}
               </h2>
-
-              {scheme.scenarioMonthly.length > 0 && (
-                <div className="mt-6 space-y-2">
-                  {scheme.scenarioMonthly.map((row) => (
-                    <div
-                      key={row.scenario}
-                      className="flex items-center justify-between gap-4 rounded-md border border-line/50 bg-night px-4 py-3"
-                    >
-                      <span className="font-sans text-caption text-muted">
-                        {row.scenario}
-                      </span>
-                      <span className="font-sans text-caption font-bold tabular-nums text-accent">
-                        {row.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {scheme.scenarioMonthly.length === 0 && (
-                <div className="mt-6 rounded-md border border-line/50 bg-night p-5">
-                  <p className="font-sans text-caption text-muted">
-                    Cafe menerima 5% dari setiap transaksi, sudah termasuk biaya
-                    listrik dan WiFi. Tanpa modal dan tanpa tugas operasional.
-                  </p>
-                  <p className="mt-3 font-sans text-caption font-bold tabular-nums text-accent">
-                    {scheme.monthly}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div>
-              <p className="font-sans text-label font-bold uppercase text-muted">
-                Ringkas
+              <p className="mt-4 max-w-md font-sans text-caption text-muted">
+                {resultCopy}
               </p>
-              <dl className="mt-4 divide-y divide-line/40 border-y border-line/40">
-                {[
-                  { label: 'Nilai masuk', value: scheme.investment },
-                  { label: 'Bagian per bulan', value: scheme.monthly },
-                  { label: 'Balik modal', value: scheme.payback },
-                  { label: 'Porsi modal', value: fact(scheme, 'Porsi modal') },
-                  { label: 'Biaya pengelola', value: scheme.id === 'cafe' ? 'Tidak ada' : '15% dari laba bersih' },
-                ].map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-center justify-between gap-4 py-4"
-                  >
-                    <dt className="font-sans text-caption text-muted">{row.label}</dt>
-                    <dd className="font-sans text-caption font-bold tabular-nums text-content">
-                      {row.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
 
               <ul className="mt-6 space-y-3">
                 {scheme.useCases.map((useCase) => (
                   <li key={useCase} className="flex items-start gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span className="font-sans text-caption text-muted">{useCase}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="self-start">
+              <p className="font-sans text-label font-bold uppercase text-muted">
+                Catatan
+              </p>
+              <ul className="mt-4 divide-y divide-line/40 border-y border-line/40">
+                {terms.map((term) => (
+                  <li key={term} className="py-4 font-sans text-caption text-muted">
+                    {term}
                   </li>
                 ))}
               </ul>

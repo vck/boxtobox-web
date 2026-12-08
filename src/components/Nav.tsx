@@ -6,12 +6,11 @@ const links = [
   { label: 'Cara Kerja', to: '/#cara-kerja' },
   { label: 'Booth', to: '/#booth' },
   { label: 'Acara', to: '/#acara' },
-  { label: 'Investasi', to: '/#investasi' },
   { label: 'Skema', to: '/skema' },
   { label: 'Tentang', to: '/tentang' },
 ]
 
-const sectionIds = ['cara-kerja', 'booth', 'acara', 'investasi', 'skema', 'kontak']
+const sectionIds = ['cara-kerja', 'booth', 'acara', 'skema', 'kontak']
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)

@@ -41,8 +41,8 @@ export default function Steps() {
         <Reveal delay={80} className="mt-8">
           <p className="flex items-start gap-3 font-sans text-caption text-muted">
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            Semua pembayaran non-tunai, jadi angka penjualan bisa dicek kapan
-            saja lewat dashboard.
+            Semua pembayaran non-tunai, jadi penjualan bisa dicek kapan saja
+            lewat dashboard.
           </p>
         </Reveal>
       </div>

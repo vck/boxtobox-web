@@ -21,6 +21,14 @@ export function SchemeSymbol({
       aria-hidden="true"
       focusable="false"
     >
+      {id === 'event' && (
+        <>
+          <path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z" />
+          <path d="M9 7v10" strokeDasharray="2 2" />
+          <circle cx="18" cy="12" r="1.25" fill={ACCENT} stroke="none" />
+        </>
+      )}
+
       {id === 'cafe' && (
         <>
           <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
@@ -30,20 +38,11 @@ export function SchemeSymbol({
         </>
       )}
 
-      {id === 'mitra-kamera' && (
+      {id === 'investor' && (
         <>
-          <path d="M3.5 8.5h3l1.5-2h8l1.5 2h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Z" />
-          <circle cx="12" cy="13" r="3.5" />
-          <circle cx="17.5" cy="10.5" r="1.25" fill={ACCENT} stroke="none" />
-        </>
-      )}
-
-      {id === 'mitra-pi-monitor' && (
-        <>
-          <rect x="3" y="4.5" width="18" height="11" rx="1.5" />
-          <path d="M9 20h6M12 15.5V20" />
-          <path d="M8 8h5M8 11h3" />
-          <circle cx="18" cy="8" r="1.25" fill={ACCENT} stroke="none" />
+          <path d="M4 19V5M4 19h16" />
+          <path d="M7 15l4-4 3 3 5-6" />
+          <circle cx="19" cy="8" r="1.25" fill={ACCENT} stroke="none" />
         </>
       )}
     </svg>
